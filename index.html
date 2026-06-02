@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#8B1A1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CAR-5" />
+  <meta name="description" content="App de registro de lubricación - CAR-5 Lubricadora" />
+  <title>CAR-5 Lubricadora</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- PANTALLA: LOGIN -->
+  <div id="screen-login" class="screen active">
+    <div class="login-wrap">
+      <div class="login-logo">
+        <div class="logo-car">CAR<span class="logo-5">-5</span></div>
+        <div class="logo-ribbon">
+          <span class="arr"></span><span class="arr"></span><span class="arr"></span><span class="arr"></span>
+          LUBRICADORA
+        </div>
+      </div>
+      <div class="login-card">
+        <p class="login-title">Ingresa tu placa</p>
+        <p class="login-sub">Para consultar o registrar tu servicio</p>
+        <input id="login-placa" type="text" placeholder="Ej: ABC-1234" maxlength="10" autocomplete="off" />
+        <input id="login-nombre" type="text" placeholder="Tu nombre completo" autocomplete="name" />
+        <input id="login-telefono" type="tel" placeholder="Tu teléfono (0XX XXX XXXX)" autocomplete="tel" />
+        <button class="btn-primary" onclick="iniciarSesion()">Continuar</button>
+      </div>
+      <p class="login-footer">CAR-5 Lubricadora &bull; Huaquillas, El Oro</p>
+    </div>
+  </div>
+
+  <!-- PANTALLA: FORMULARIO PRINCIPAL -->
+  <div id="screen-form" class="screen">
+    <div class="app-header">
+      <div class="header-logo">
+        <div class="logo-car">CAR<span class="logo-5">-5</span></div>
+        <div class="logo-sub">LUBRICADORA</div>
+      </div>
+      <div class="header-info">
+        <span id="header-placa" class="header-placa"></span>
+        <span id="header-modelo" class="header-modelo"></span>
+      </div>
+      <button class="btn-icon" onclick="cerrarSesion()" aria-label="Cerrar sesión">&#8592;</button>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="goTab('vehiculo', this)">&#128663; Vehículo</button>
+      <button class="tab-btn" onclick="goTab('motor', this)">Motor</button>
+      <button class="tab-btn" onclick="goTab('caja', this)">Caja</button>
+      <button class="tab-btn" onclick="goTab('corona', this)">Corona</button>
+      <button class="tab-btn" onclick="goTab('hidraulico', this)">Hidráulico</button>
+    </div>
+
+    <div class="form-body">
+
+      <!-- TAB: VEHÍCULO -->
+      <div class="tab active" id="tab-vehiculo">
+        <div class="section-label">Datos del vehículo</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-lbl">Placa</label>
+            <input class="field-inp" id="f-placa" type="text" placeholder="ABC-1234" readonly />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Modelo de vehículo</label>
+            <input class="field-inp" id="f-modelo" type="text" placeholder="Ej: Toyota Corolla 2020" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Cliente</label>
+            <input class="field-inp" id="f-cliente" type="text" placeholder="Nombre completo" readonly />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Teléfono</label>
+            <input class="field-inp" id="f-telefono" type="tel" placeholder="0XX XXX XXXX" readonly />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Kilometraje actual</label>
+            <input class="field-inp" id="f-km" type="number" placeholder="Ej: 85000" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="goTabNext('vehiculo')">Continuar &rarr;</button>
+      </div>
+
+      <!-- TAB: MOTOR -->
+      <div class="tab" id="tab-motor">
+        <div class="section-label">&#9881; Aceite de Motor</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-lbl">Último cambio</label>
+            <input class="field-inp" id="f-motor-ult" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Próximo cambio</label>
+            <input class="field-inp" id="f-motor-prox" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Marca de aceite</label>
+            <input class="field-inp" id="f-motor-marca" type="text" placeholder="Castrol, Mobil, Shell..." />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Viscosidad</label>
+            <input class="field-inp" id="f-motor-vis" type="text" placeholder="Ej: 5W-30, 10W-40" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Cantidad utilizada</label>
+            <input class="field-inp" id="f-motor-cant" type="text" placeholder="Ej: 4 litros" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goTabPrev('motor')">&larr; Atrás</button>
+          <button class="btn-primary" onclick="goTabNext('motor')">Continuar &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TAB: CAJA -->
+      <div class="tab" id="tab-caja">
+        <div class="section-label">&#9881; Aceite de Caja</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-lbl">Último cambio</label>
+            <input class="field-inp" id="f-caja-ult" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Próximo cambio</label>
+            <input class="field-inp" id="f-caja-prox" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Marca de aceite</label>
+            <input class="field-inp" id="f-caja-marca" type="text" placeholder="Castrol, Mobil, Shell..." />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Cantidad utilizada</label>
+            <input class="field-inp" id="f-caja-cant" type="text" placeholder="Ej: 2 litros" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goTabPrev('caja')">&larr; Atrás</button>
+          <button class="btn-primary" onclick="goTabNext('caja')">Continuar &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TAB: CORONA -->
+      <div class="tab" id="tab-corona">
+        <div class="section-label">&#9675; Aceite de Corona</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-lbl">Último cambio</label>
+            <input class="field-inp" id="f-corona-ult" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Próximo cambio</label>
+            <input class="field-inp" id="f-corona-prox" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Marca de aceite</label>
+            <input class="field-inp" id="f-corona-marca" type="text" placeholder="Pennzoil, Repsol..." />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Cantidad utilizada</label>
+            <input class="field-inp" id="f-corona-cant" type="text" placeholder="Ej: 1.5 litros" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goTabPrev('corona')">&larr; Atrás</button>
+          <button class="btn-primary" onclick="goTabNext('corona')">Continuar &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TAB: HIDRÁULICO -->
+      <div class="tab" id="tab-hidraulico">
+        <div class="section-label">&#9651; Aceite Hidráulico</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-lbl">Último cambio</label>
+            <input class="field-inp" id="f-hid-ult" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Próximo cambio</label>
+            <input class="field-inp" id="f-hid-prox" type="date" />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Marca de aceite</label>
+            <input class="field-inp" id="f-hid-marca" type="text" placeholder="Total, Repsol..." />
+          </div>
+          <div class="field-row">
+            <label class="field-lbl">Cantidad utilizada</label>
+            <input class="field-inp" id="f-hid-cant" type="text" placeholder="Ej: 1 litro" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goTabPrev('hidraulico')">&larr; Atrás</button>
+          <button class="btn-primary" onclick="verResumen()">Ver resumen &#9654;</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PANTALLA: RESUMEN -->
+  <div id="screen-resumen" class="screen">
+    <div class="app-header">
+      <div class="header-logo">
+        <div class="logo-car">CAR<span class="logo-5">-5</span></div>
+        <div class="logo-sub">LUBRICADORA</div>
+      </div>
+      <button class="btn-icon" onclick="showScreen('screen-form')" aria-label="Volver">&#8592;</button>
+    </div>
+    <div class="form-body">
+      <div class="section-label">Resumen del servicio</div>
+      <div id="resumen-content"></div>
+      <div id="save-status" class="save-status"></div>
+      <button class="btn-primary" id="btn-guardar" onclick="guardarRegistro()">&#128190; Guardar registro</button>
+      <button class="btn-secondary" style="margin-top:8px;" onclick="showScreen('screen-form')">&#9998; Editar datos</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA: HISTORIAL -->
+  <div id="screen-historial" class="screen">
+    <div class="app-header">
+      <div class="header-logo">
+        <div class="logo-car">CAR<span class="logo-5">-5</span></div>
+        <div class="logo-sub">LUBRICADORA</div>
+      </div>
+      <button class="btn-icon" onclick="showScreen('screen-form')" aria-label="Volver">&#8592;</button>
+    </div>
+    <div class="form-body">
+      <div class="section-label">Mis registros anteriores</div>
+      <div id="historial-content"><p class="empty-msg">Cargando historial...</p></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
